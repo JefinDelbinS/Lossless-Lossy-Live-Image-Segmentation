@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Selfie Segmentation Web Demo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ui">
+    <label>Model:
+      <select id="modelSelect">
+        <option value="0">General (0)</option>
+        <option value="1" selected>Landscape (1)</option>
+      </select>
+    </label>
+
+    <label>Background:
+      <select id="bgMode">
+        <option value="blur" selected>Blur</option>
+        <option value="image">Custom Image</option>
+        <option value="transparent">Transparent</option>
+      </select>
+    </label>
+
+    <label>Blur radius:
+      <input id="blurRange" type="range" min="0" max="30" value="8" />
+    </label>
+
+    <input id="bgFile" type="file" accept="image/*" style="display:none" />
+    <button id="chooseBg">Choose Background Image</button>
+    <button id="clearBg">Clear BG</button>
+    <button id="snap">Snapshot</button>
+    <button id="toggleColors">Toggle Colors</button>
+  </div>
+
+    <video class="input_video" autoplay playsinline muted style="display:none"></video>
+  <canvas class="output_canvas"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/selfie_segmentation/selfie_segmentation.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+
+  <script src="script.js"></script>
+</body>
+</html>
